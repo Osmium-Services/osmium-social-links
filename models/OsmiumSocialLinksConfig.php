@@ -31,8 +31,9 @@ class OsmiumSocialLinksConfig
     /** @return array{links: array<string, string>} */
     public static function get(): array
     {
-        $configLoaded = self::$config !== null;
-        if ($configLoaded) return self::$config;
+        $cachedConfig = self::$config;
+        $configLoaded = $cachedConfig !== null;
+        if ($configLoaded) return $cachedConfig;
 
         self::$config = self::defaults();
 

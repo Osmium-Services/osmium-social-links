@@ -36,6 +36,7 @@ final class SocialLinksAdminBarTest extends TestCase
     public function test_the_link_opens_the_social_links_admin_with_the_services_own_icon(): void
     {
         $links = SocialLinksAdminBar::links(['context' => 'social-links:all']);
+        $this->assertNotNull($links);
 
         $this->assertSame('social-links/', $links[0]['path']);
         $this->assertSame('Edit social links', $links[0]['label']);
