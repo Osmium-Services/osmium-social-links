@@ -23,10 +23,12 @@ class OsmiumSocialLinksConfig
         'pinterest' => 'Pinterest',
     ];
 
+    /** @var array{links: array<string, string>}|null */
     private static ?array $config = null;
     private static bool $shown = false;
     private static string $configPath = 'app/config/services/osmium-social-links.json.php';
 
+    /** @return array{links: array<string, string>} */
     public static function get(): array
     {
         $configLoaded = self::$config !== null;
@@ -72,6 +74,9 @@ class OsmiumSocialLinksConfig
 
     /**
      * Saved URLs only, in network order: network key => URL.
+     *
+     * @param array{links?: array<string, string>} $config
+     * @return array<string, string>
      */
     public static function filled(array $config): array
     {
@@ -83,6 +88,7 @@ class OsmiumSocialLinksConfig
         self::$config = null;
     }
 
+    /** @return array{links: array<string, string>} */
     public static function defaults(): array
     {
         return ['links' => \array_fill_keys(\array_keys(self::NETWORKS), '')];

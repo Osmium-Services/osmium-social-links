@@ -65,6 +65,7 @@ class SocialLinksController extends AdminController
         $this->redirect('social-links/');
     }
 
+    /** @param list<string> $errors */
     private function readUrl(string $network, string $label, string $current, array &$errors): string
     {
         $value = \trim((string) ($_POST[$network] ?? ''));
@@ -78,6 +79,7 @@ class SocialLinksController extends AdminController
         return $current;
     }
 
+    /** @param array<string, string> $links */
     private function saveConfig(array $links): void
     {
         $dir = \dirname(self::CONFIG_FILE_PATH);
