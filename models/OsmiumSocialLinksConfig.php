@@ -40,6 +40,9 @@ class OsmiumSocialLinksConfig
         if (!$configExists) return self::$config;
 
         $content = \file_get_contents(self::$configPath);
+        $unreadable = $content === false;
+        if ($unreadable) return self::$config;
+
         $jsonStart = \strpos(haystack: $content, needle: '{');
         $noJsonFound = $jsonStart === false;
         if ($noJsonFound) return self::$config;
